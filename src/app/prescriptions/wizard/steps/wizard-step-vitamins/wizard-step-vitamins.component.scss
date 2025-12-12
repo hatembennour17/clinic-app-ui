@@ -1,0 +1,56 @@
+.vitamin-step {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h3 {
+  margin-bottom: 16px;
+}
+
+/* Form fields in 1 line */
+.vitamin-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.add-btn {
+  height: 55px;
+  white-space: nowrap;
+}
+
+/* List Section */
+.items-list {
+  margin-top: 12px;
+}
+
+.item-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub {
+  font-size: 14px;
+  color: #666;
+}
+
+.empty-msg {
+  color: #999;
+  margin-top: 10px;
+  font-style: italic;
+}

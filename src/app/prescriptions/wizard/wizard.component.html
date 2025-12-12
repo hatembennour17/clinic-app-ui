@@ -1,0 +1,152 @@
+<mat-card class="wizard-card">
+
+  <h1>Create Prescription</h1>
+
+  <mat-horizontal-stepper linear="false" #stepper class="wizard-stepper">
+
+    <!-- STEP 1: DOCTOR -->
+    <mat-step label="Doctor">
+      <div class="step-content">
+
+        <h2>Select Doctor</h2>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Doctor</mat-label>
+          <mat-select [(ngModel)]="doctorId">
+            <mat-option *ngFor="let d of doctors" [value]="d.doctorId">
+              {{ d.fullName }} — {{ d.specialty }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="step-actions">
+          <button mat-raised-button color="primary" (click)="stepper.next()">Next</button>
+        </div>
+
+      </div>
+    </mat-step>
+
+    <!-- STEP 2: PATIENT -->
+    <mat-step label="Patient">
+      <div class="step-content">
+
+        <h2>Select Patient</h2>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Patient</mat-label>
+          <mat-select [(ngModel)]="patientId">
+            <mat-option *ngFor="let p of patients" [value]="p.patientId">
+              {{ p.fullName }} — Age: {{ p.age }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="step-actions">
+          <button mat-button (click)="stepper.previous()">Back</button>
+          <button mat-raised-button color="primary" (click)="stepper.next()">Next</button>
+        </div>
+
+      </div>
+    </mat-step>
+
+    <!-- STEP 3: VITAMINS -->
+    <mat-step label="Vitamins">
+      <div class="step-content">
+
+        <h2>Add Vitamins</h2>
+
+        <!-- FORM ROW -->
+        <div class="vitamin-row">
+
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Vitamin</mat-label>
+            <mat-select [(ngModel)]="newItem.vitaminId">
+              <mat-option *ngFor="let v of vitamins" [value]="v.vitaminId">
+                {{ v.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Dosage</mat-label>
+            <input matInput [(ngModel)]="newItem.dosage">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Duration</mat-label>
+            <input matInput [(ngModel)]="newItem.duration">
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" class="add-btn" (click)="addItem()">
+            <mat-icon>add</mat-icon>
+            Add Item
+          </button>
+
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <h3>Current Items</h3>
+
+        <mat-list *ngIf="items.length; else noItems" class="items-list">
+          <mat-list-item *ngFor="let i of items; let idx = index">
+
+            <div matLine class="item-wrapper">
+              <div class="item-info">
+                <strong>{{ i.vitaminName }}</strong>
+                <span class="sub">{{ i.dosage }} — {{ i.duration }}</span>
+              </div>
+
+              <button mat-icon-button color="warn" (click)="removeItem(idx)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+
+          </mat-list-item>
+        </mat-list>
+
+        <ng-template #noItems>
+          <p class="empty-msg">No vitamins added yet.</p>
+        </ng-template>
+
+        <div class="step-actions">
+          <button mat-button (click)="stepper.previous()">Back</button>
+          <button mat-raised-button color="primary" (click)="stepper.next()">Next</button>
+        </div>
+
+      </div>
+    </mat-step>
+
+    <!-- STEP 4: SUMMARY -->
+    <mat-step label="Summary">
+      <div class="step-content">
+
+        <h2>Summary</h2>
+
+        <p><strong>Doctor:</strong> {{ selectedDoctor?.fullName }} ({{ selectedDoctor?.specialty }})</p>
+        <p><strong>Patient:</strong> {{ selectedPatient?.fullName }} (Age: {{ selectedPatient?.age }})</p>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notes</mat-label>
+          <textarea matInput rows="3" [(ngModel)]="notes"></textarea>
+        </mat-form-field>
+
+        <h3>Vitamins</h3>
+
+        <mat-list>
+          <mat-list-item *ngFor="let i of items">
+            <div matLine>{{ i.vitaminName }} — {{ i.dosage }} for {{ i.duration }}</div>
+          </mat-list-item>
+        </mat-list>
+
+        <div class="step-actions">
+          <button mat-button (click)="stepper.previous()">Back</button>
+          <button mat-raised-button color="primary" (click)="submit()">Submit</button>
+        </div>
+
+      </div>
+    </mat-step>
+
+  </mat-horizontal-stepper>
+
+</mat-card>

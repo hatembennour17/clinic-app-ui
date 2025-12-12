@@ -1,0 +1,70 @@
+/* Outer container */
+.wizard-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Stepper should stretch full width */
+.wizard-stepper,
+.step-content {
+  width: 100% !important;
+}
+
+/* FORM ROW FIX — THIS IS THE KEY */
+.vitamin-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Each input field */
+.field {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Add Button */
+.add-btn {
+  height: 56px;
+  white-space: nowrap;
+}
+
+/* Items list */
+.items-list {
+  margin-top: 16px;
+}
+
+.item-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub {
+  font-size: 14px;
+  color: #777;
+}
+
+.empty-msg {
+  margin-top: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Step navigation buttons */
+.step-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

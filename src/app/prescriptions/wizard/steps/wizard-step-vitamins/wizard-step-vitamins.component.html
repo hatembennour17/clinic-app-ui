@@ -1,0 +1,61 @@
+<div class="vitamin-step">
+
+  <h3>Add Vitamins</h3>
+
+  <!-- FORM ROW -->
+  <div class="vitamin-row">
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Vitamin</mat-label>
+      <mat-select [(ngModel)]="selectedVitaminId">
+        <mat-option *ngFor="let v of vitamins" [value]="v.vitaminId">
+          {{ v.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Dosage</mat-label>
+      <input matInput [(ngModel)]="dosage" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Duration</mat-label>
+      <input matInput [(ngModel)]="duration" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="add-btn" (click)="addItem()">
+      <mat-icon>add</mat-icon>
+      Add Item
+    </button>
+
+  </div>
+
+  <!-- CURRENT ITEMS -->
+  <h4>Current Items</h4>
+
+  <mat-list *ngIf="items.length > 0" class="items-list">
+    <mat-list-item *ngFor="let item of items; let i = index">
+
+      <!-- REQUIRED for proper Material alignment -->
+      <div matLine class="item-wrapper">
+
+        <div class="item-info">
+          <strong>{{ item.vitaminName }}</strong>
+          <span class="sub">{{ item.dosage }} — {{ item.duration }}</span>
+        </div>
+
+        <button mat-icon-button color="warn" (click)="removeItem(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+      </div>
+
+    </mat-list-item>
+  </mat-list>
+
+  <p *ngIf="items.length === 0" class="empty-msg">
+    No items added yet.
+  </p>
+
+</div>
